@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北师大版六年级数学下册 章节刷题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e8f4ff, #fff0f8);
+            padding: 25px 15px;
+        }
+        .main-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #1677ff;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        /* 章节按钮 */
+        .chap-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+        .chap-btn {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 30px;
+            background: #e6f4ff;
+            color: #1677ff;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .chap-btn.active {
+            background: #1677ff;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(22,119,255,0.25);
+        }
+        /* 题目卡片 */
+        .q-card {
+            background: #f5faff;
+            border-left: 5px solid #4096ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+        }
+        .q-title {
+            font-size: 16px;
+            color: #222;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .opt-item {
+            display: block;
+            margin: 10px 0;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 5px 8px;
+            border-radius: 6px;
+        }
+        .opt-item:hover {
+            background: #e6f4ff;
+        }
+        /* 正确答案区域 */
+        .answer-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: #fef2f2;
+            border-radius: 10px;
+            border-left: 4px solid #f53f3f;
+            display: none;
+        }
+        .answer-box p {
+            color: #cf1322;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        /* 知识点区域 */
+        .knowledge-box {
+            margin-top: 12px;
+            padding: 12px;
+            background: #fff7e6;
+            border-radius: 10px;
+            border-left: 4px solid #faad14;
+            display: none;
+        }
+        .knowledge-box h4 {
+            color: #d48806;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        .knowledge-box p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* 提交按钮 */
+        .submit-wrap {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+        #submitBtn {
+            padding: 12px 45px;
+            background: linear-gradient(90deg, #36cbcb, #1890ff);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        /* 成绩结果 */
+        .result-wrap {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #f0fff4;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        .score-text {
+            font-size: 22px;
+            color: #00b42a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="main-wrap">
+    <h1>北师大版六年级数学下册 章节刷题</h1>
+
+    <div class="chap-nav">
+        <button class="chap-btn active" data-cid="1">圆柱与圆锥</button>
+        <button class="chap-btn" data-cid="2">比例</button>
+        <button class="chap-btn" data-cid="3">正比例反比例</button>
+        <button class="chap-btn" data-cid="4">图形的运动</button>
+        <button class="chap-btn" data-cid="5">总复习</button>
+    </div>
+
+    <div id="qContainer"></div>
+
+    <div class="submit-wrap">
+        <button id="submitBtn">提交所有答案 查看成绩+答案+知识点</button>
+    </div>
+
+    <div class="result-wrap" id="resultWrap">
+        <div class="score-text" id="scoreText"></div>
+        <p style="margin-top:10px;">下方每题已显示正确答案和知识点总结</p>
+    </div>
+</div>
+
+<script>
+// 题库 + 正确答案 + 知识点
+const data = {
+    1: {
+        list: [
+            {
+                q: "1. 圆柱的侧面沿高展开不可能是哪种图形？",
+                opt: ["A 长方形", "B 正方形", "C 梯形"],
+                ans: "C",
+                knowledge: "知识点：圆柱侧面沿高展开只能是长方形或正方形，不可能是梯形。斜着展开是平行四边形。"
+            },
+            {
+                q: "2. 圆锥的体积是等底等高圆柱体积的几分之几？",
+                opt: ["A 1/2", "B 1/3", "C 1/4"],
+                ans: "B",
+                knowledge: "知识点：等底等高时，圆锥体积 = 圆柱体积 × 1/3。"
+            },
+            {
+                q: "3. 制作无盖圆柱形水桶，需要计算？",
+                opt: ["A 表面积", "B 侧面积", "C 侧面积+一个底面积"],
+                ans: "C",
+                knowledge: "知识点：无盖圆柱物体，只算侧面积加一个底面面积，不算上底面。"
+            },
+            {
+                q: "4. 圆柱底面半径扩大2倍，高不变，体积扩大几倍？",
+                opt: ["A 2倍", "B 4倍", "C 8倍"],
+                ans: "B",
+                knowledge: "知识点：圆柱体积与半径平方成正比，半径扩大2倍，体积扩大2²=4倍。"
+            },
+            {
+                q: "5. 把圆柱削成最大圆锥，削去部分体积占圆柱的？",
+                opt: ["A 1/3", "B 2/3", "C 1/2"],
+                ans: "B",
+                knowledge: "知识点：最大圆锥占圆柱1/3，削去部分占 1 - 1/3 = 2/3。"
+            }
+        ]
+    },
+    2: {
+        list: [
+            {q:"1. 下面能组成比例的一组是？",opt:["A 2:3和4:5","B 3:4和6:8","C 5:2和3:1"],ans:"B",knowledge:"知识点：比值相等的两个比可以组成比例。"},
+            {q:"2. 在比例中，两个外项的积与两个内项的积关系是？",opt:["A 大于","B 小于","C 相等"],ans:"C",knowledge:"知识点：比例的基本性质：外项积 = 内项积。"},
+            {q:"3. 比例尺1:200表示的含义是？",opt:["A 图上1cm代表实际200cm","B 实际1cm代表图上200cm","C 无意义"],ans:"A",knowledge:"知识点：比例尺 = 图上距离:实际距离，前项是图上，后项是实际。"},
+            {q:"4. 解比例的依据是？",opt:["A 比的意义","B 比例的基本性质","C 分数的基本性质"],ans:"B",knowledge:"知识点：解比例利用比例内外项积相等的性质解方程。"},
+            {q:"5. 线段比例尺改数值比例尺第一步要？",opt:["A 统一数字","B 统一单位","C 统一长度"],ans:"B",knowledge:"知识点：换算比例尺必须先统一单位，再化简比。"}
+        ]
+    },
+    3: {
+        list: [
+            {q:"1. 路程一定，速度和时间成什么比例？",opt:["A 正比例","B 反比例","C 不成比例"],ans:"B",knowledge:"知识点：乘积一定成反比例，速度×时间=路程（定值）。"},
+            {q:"2. 单价一定，总价和数量成？",opt:["A 正比例","B 反比例","C 不成比例"],ans:"A",knowledge:"知识点：比值一定成正比例，总价÷数量=单价（定值）。"},
+            {q:"3. 圆的面积和半径？",opt:["A 正比例","B 反比例","C 不成比例"],ans:"C",knowledge:"知识点：圆的面积与半径平方成正比，和半径不成比例。"},
+            {q:"4. 两种相关联的量，比值一定成？",opt:["A 正比例","B 反比例","C 都不是"],ans:"A",knowledge:"知识点：比值一定正比例，乘积一定反比例。"},
+            {q:"5. 工作总量一定，工作效率和工作时间成？",opt:["A 正比例","B 反比例","C 不成比例"],ans:"B",knowledge:"知识点：效率×时间=工作总量（定值），成反比例。"}
+        ]
+    },
+    4: {
+        list: [
+            {q:"1. 图形旋转后不会改变的是？",opt:["A 形状大小","B 位置","C 方向"],ans:"A",knowledge:"知识点：平移、旋转只改变位置和方向，不改变形状和大小。"},
+            {q:"2. 轴对称图形沿对称轴对折后会？",opt:["A 完全重合","B 部分重合","C 不重合"],ans:"A",knowledge:"知识点：轴对称图形定义：沿对称轴对折两边完全重合。"},
+            {q:"3. 图形平移只改变？",opt:["A 形状","B 大小","C 位置"],ans:"C",knowledge:"知识点：平移只改变图形位置，形状、大小、方向都不变。"},
+            {q:"4. 钟面上时针转动属于？",opt:["A 平移","B 旋转","C 轴对称"],ans:"B",knowledge:"知识点：绕定点转动的运动叫做旋转。"},
+            {q:"5. 图形放大缩小后保持不变的是？",opt:["A 边长","B 形状","C 面积"],ans:"B",knowledge:"知识点：图形放大缩小是相似变换，形状不变，大小改变。"}
+        ]
+    },
+    5: {
+        list: [
+            {q:"1. 0属于什么数？",opt:["A 正数","B 负数","C 既不是正数也不是负数"],ans:"C",knowledge:"知识点：0是正负数分界点，不属于正数也不属于负数。"},
+            {q:"2. 最小的质数是？",opt:["A 1","B 2","C 3"],ans:"B",knowledge:"知识点：最小质数是2，1既不是质数也不是合数。"},
+            {q:"3. 三角形内角和是多少度？",opt:["A 90°","B 180°","C 360°"],ans:"B",knowledge:"知识点：任意三角形内角和都是180度。"},
+            {q:"4. 长方形有几条对称轴？",opt:["A 1条","B 2条","C 4条"],ans:"B",knowledge:"知识点：长方形上下、左右对折共2条对称轴。"},
+            {q:"5. 一个非0自然数的因数个数是？",opt:["A 有限的","B 无限的","C 不一定"],ans:"A",knowledge:"知识点：一个数的因数个数有限，倍数个数无限。"}
+        ]
+    }
+};
+
+let currChap = 1;
+const qContainer = document.getElementById('qContainer');
+const submitBtn = document.getElementById('submitBtn');
+const resultWrap = document.getElementById('resultWrap');
+const scoreText = document.getElementById('scoreText');
+const chapBtns = document.querySelectorAll('.chap-btn');
+
+chapBtns.forEach(btn => {
+    btn.onclick = function(){
+        chapBtns.forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+        currChap = this.dataset.cid;
+        renderQ();
+        resultWrap.style.display = 'none';
+    }
+});
+
+function renderQ(){
+    let arr = data[currChap].list;
+    let html = '';
+    arr.forEach((item,idx)=>{
+        html += `
+        <div class="q-card">
+            <div class="q-title">${item.q}</div>
+            <label class="opt-item"><input type="radio" name="q${idx}" value="A"> ${item.opt[0]}</label>
+            <label class="opt-item"><input type="radio" name="q${idx}" value="B"> ${item.opt[1]}</label>
+            <label class="opt-item"><input type="radio" name="q${idx}" value="C"> ${item.opt[2]}</label>
+            
+            <div class="answer-box" id="ans${idx}">
+                <p>✅ 正确答案：${item.ans}</p>
+            </div>
+
+            <div class="knowledge-box" id="know${idx}">
+                <h4>📚 本题知识点</h4>
+                <p>${item.knowledge}</p>
+            </div>
+        </div>
+        `;
+    });
+    qContainer.innerHTML = html;
+}
+
+submitBtn.onclick = function(){
+    let arr = data[currChap].list;
+    let right = 0;
+    arr.forEach((item,idx)=>{
+        let sel = document.querySelector(`input[name="q${idx}"]:checked`);
+        if(sel && sel.value === item.ans) right++;
+        // 显示正确答案 + 知识点
+        document.getElementById(`ans${idx}`).style.display = 'block';
+        document.getElementById(`know${idx}`).style.display = 'block';
+    });
+    scoreText.innerText = `本次得分：${right} / ${arr.length} 分`;
+    resultWrap.style.display = 'block';
+};
+
+// 初始加载
+renderQ();
+</script>
+</body>
+</html>
